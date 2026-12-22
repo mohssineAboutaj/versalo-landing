@@ -2,7 +2,7 @@
 
 A one-page landing page for Versalo, a fictional app that translates Shopify stores into 30 languages in one click.
 
-Planned address: https://versalo-app.netlify.app
+Live page: https://versalo-app.netlify.app
 
 Versalo isn't a real product. The signup form runs only in the browser: it stores nothing and sends nothing.
 
@@ -46,6 +46,16 @@ The page opens at http://localhost:4321.
 | `npm run test:e2e`  | Tests the built page on desktop and at 390 px   |
 
 The browser tests need Chromium once: `npx playwright install chromium`.
+
+## Checked on the live page
+
+Results from 22 December 2026:
+
+- PageSpeed Insights, mobile: 100 for performance, accessibility, best practices and SEO ([report](https://pagespeed.web.dev/analysis/https-versalo-app-netlify-app/05xgghw0ll0cid7p86mkqi?form_factor=mobile))
+- Browser tests: all pass on desktop and at 390 px. They cover empty, invalid and valid form entries, the `generate_lead` event, and sideways scrolling.
+- Canonical link and sharing image: both open
+
+Netlify publishes every push to `master`.
 
 ## Where things are
 

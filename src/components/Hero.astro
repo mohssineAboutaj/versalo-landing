@@ -1,0 +1,20 @@
+---
+import CtaLink from './CtaLink.astro';
+import ProductCard from './ProductCard.astro';
+---
+
+<section
+	class="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-8 pb-16 lg:grid-cols-[1.2fr_1fr] lg:gap-16 lg:pt-16 lg:pb-24"
+>
+	<div>
+		<h1 class="text-4xl font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+			Sell in 30 languages by Friday
+		</h1>
+		<p class="mt-6 max-w-prose text-lg text-pretty">
+			Versalo translates your Shopify store into 30 languages in one click, so shoppers can read,
+			compare and buy in their own language.
+		</p>
+		<CtaLink class="btn-lg mt-8" />
+	</div>
+	<ProductCard />
+</section>

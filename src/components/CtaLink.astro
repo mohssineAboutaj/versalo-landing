@@ -1,0 +1,14 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<a href="#signup" class:list={['btn btn-primary', className]}>
+	Translate my store
+	<Icon name="material-symbols:arrow-forward-rounded" class="size-5" aria-hidden="true" />
+</a>

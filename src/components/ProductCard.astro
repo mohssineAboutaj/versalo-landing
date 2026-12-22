@@ -1,0 +1,110 @@
+---
+import { productTranslations } from '../data/product-translations';
+---
+
+<!--
+	Every translation sits in the same grid cell, so the card always has the size
+	of the longest one and never moves the page when the language changes.
+-->
+<div class="card border border-base-300 bg-base-200" data-product-card>
+	<div class="card-body gap-4 p-4 sm:p-6">
+		<div class="grid h-44 place-items-center rounded-box bg-base-300 sm:h-56">
+			<svg viewBox="0 0 120 100" class="h-28 text-accent sm:h-36" aria-hidden="true">
+				<path
+					d="M84 34h10a16 16 0 0 1 0 32H82"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="9"></path>
+				<path d="M20 20h66v44a24 24 0 0 1-24 24H44a24 24 0 0 1-24-24z" fill="currentColor"></path>
+			</svg>
+		</div>
+
+		<div class="grid">
+			{
+				productTranslations.map(({ code, dir, title, addToCart }, index) => (
+					<div
+						lang={code}
+						dir={dir}
+						class="translation space-y-3 [grid-area:1/1]"
+						data-translation={code}
+						data-active={index === 0 ? '' : undefined}
+					>
+						<p class="text-lg font-semibold">{title}</p>
+						<div class="flex items-center justify-between gap-3">
+							<span dir="ltr">$24</span>
+							<span class="rounded-field bg-primary px-4 py-2 text-sm font-semibold text-primary-content">
+								{addToCart}
+							</span>
+						</div>
+					</div>
+				))
+			}
+		</div>
+
+		<div class="border-t border-base-300 pt-4">
+			<p id="preview-label" class="mb-2 text-sm">Preview 6 of the 30 languages</p>
+			<div class="flex flex-wrap gap-2" role="group" aria-labelledby="preview-label">
+				{
+					productTranslations.map(({ code, language }, index) => (
+						<button
+							type="button"
+							class="btn btn-sm uppercase not-aria-pressed:border-base-300 not-aria-pressed:bg-base-100 aria-pressed:btn-accent"
+							aria-label={language}
+							aria-pressed={index === 0 ? 'true' : 'false'}
+							data-language={code}
+						>
+							{code}
+						</button>
+					))
+				}
+			</div>
+		</div>
+	</div>
+</div>
+
+<style>
+	.translation {
+		visibility: hidden;
+		opacity: 0;
+	}
+
+	.translation[data-active] {
+		visibility: visible;
+		opacity: 1;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.translation[data-active] {
+			transition: opacity 300ms ease-out;
+		}
+	}
+</style>
+
+<script>
+	const card = document.querySelector<HTMLElement>('[data-product-card]');
+
+	if (card) {
+		const translations = [...card.querySelectorAll<HTMLElement>('[data-translation]')];
+		const buttons = [...card.querySelectorAll<HTMLButtonElement>('[data-language]')];
+		let current = 0;
+
+		const show = (index: number) => {
+			current = index;
+			translations.forEach((item, i) => item.toggleAttribute('data-active', i === index));
+			buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+		};
+
+		const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+		const timer = setInterval(() => {
+			if (!reducedMotion.matches) show((current + 1) % translations.length);
+		}, 2500);
+
+		// Choosing a language ends the automatic switching.
+		buttons.forEach((button, index) => {
+			button.addEventListener('click', () => {
+				clearInterval(timer);
+				show(index);
+			});
+		});
+	}
+</script>

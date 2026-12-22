@@ -1,0 +1,13 @@
+---
+import PricingCard from './PricingCard.astro';
+---
+
+<section class="mx-auto max-w-6xl px-4 py-16 lg:py-24" aria-labelledby="pricing-title">
+	<h2 id="pricing-title" class="max-w-2xl text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+		One plan, every language included
+	</h2>
+	<div class="mt-10 grid items-start gap-6 lg:grid-cols-2">
+		<PricingCard />
+		<slot />
+	</div>
+</section>

@@ -1,0 +1,33 @@
+---
+import { Icon } from 'astro-icon/components';
+import CtaLink from './CtaLink.astro';
+
+const included = [
+	'All 30 languages',
+	'Products, collections, menus and checkout texts',
+	'Translated page titles and descriptions',
+	'No code to add to your theme',
+];
+---
+
+<div class="card border border-base-300 bg-base-200">
+	<div class="card-body p-6 sm:p-8">
+		<h3 class="text-xl font-semibold">Starter</h3>
+		<p><span class="text-5xl font-extrabold tracking-tight">$19</span><span class="text-lg">/month</span></p>
+		<ul class="mt-4 space-y-3 text-base">
+			{
+				included.map((item) => (
+					<li class="flex gap-3">
+						<Icon
+							name="material-symbols:check-circle-outline-rounded"
+							class="mt-0.5 size-5 shrink-0 text-primary"
+							aria-hidden="true"
+						/>
+						{item}
+					</li>
+				))
+			}
+		</ul>
+		<CtaLink class="mt-6 self-start" />
+	</div>
+</div>

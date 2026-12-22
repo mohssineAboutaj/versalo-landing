@@ -1,46 +1,61 @@
-# Astro Starter Kit: Basics
+# Versalo landing page
+
+A one-page landing page for Versalo, a fictional app that translates Shopify stores into 30 languages in one click.
+
+Planned address: https://versalo-app.netlify.app
+
+Versalo isn't a real product. The signup form runs only in the browser: it stores nothing and sends nothing.
+
+## What's on the page
+
+- A headline with a product card that switches between six languages, including Arabic right to left
+- Three benefits
+- The Starter plan, next to a signup form
+- Light and dark themes that follow the device setting
+
+A valid signup shows a message without a reload and runs:
+
+```js
+window.dataLayer.push({event: "generate_lead", plan: "starter"})
+```
+
+## Built with
+
+- [Astro](https://astro.build) for a static page with very little JavaScript
+- [Tailwind CSS](https://tailwindcss.com) and [daisyUI](https://daisyui.com) for the styling
+- [Zod Mini](https://zod.dev/packages/mini) for the form rules
+- [Material Symbols](https://fonts.google.com/icons), added as inline SVG with [astro-icon](https://www.astroicon.dev)
+- [Vitest](https://vitest.dev) and [Playwright](https://playwright.dev) for the tests
+
+## Run it
+
+Needs Node.js 22.23.4 or later.
 
 ```sh
-npm create astro@latest -- --template basics
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+The page opens at http://localhost:4321.
 
-## 🚀 Project Structure
+| Command             | What it does                                    |
+| ------------------- | ----------------------------------------------- |
+| `npm run build`     | Builds the page into `dist/`                    |
+| `npm run preview`   | Shows the built page locally                    |
+| `npm run test:unit` | Tests the form rules                            |
+| `npm run test:e2e`  | Tests the built page on desktop and at 390 px   |
 
-Inside of your Astro project, you'll see the following folders and files:
+The browser tests need Chromium once: `npx playwright install chromium`.
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+## Where things are
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+| File                                | What it holds                                |
+| ----------------------------------- | -------------------------------------------- |
+| `src/pages/index.astro`             | The page and its title and description       |
+| `src/layouts/Layout.astro`          | Search and sharing tags                      |
+| `src/components/`                   | One file per section                         |
+| `src/scripts/signup-schema.ts`      | The Zod rules and error messages             |
+| `src/scripts/signup-form.ts`        | Form behavior and the `generate_lead` event  |
+| `src/data/product-translations.ts`  | The texts in the product card                |
+| `src/styles/global.css`             | Theme colors                                 |
+| `tests/`                            | Unit and browser tests                       |

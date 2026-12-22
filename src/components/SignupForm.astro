@@ -1,0 +1,72 @@
+---
+import { Icon } from 'astro-icon/components';
+
+const fields = [
+	{
+		name: 'name',
+		type: 'text',
+		label: 'Name',
+		autocomplete: 'name',
+		icon: 'material-symbols:person-outline-rounded',
+	},
+	{
+		name: 'email',
+		type: 'email',
+		label: 'Email',
+		autocomplete: 'email',
+		icon: 'material-symbols:mail-outline-rounded',
+	},
+] as const;
+---
+
+<div id="signup" class="card scroll-mt-6 border border-base-300 bg-base-100" data-signup>
+	<div class="card-body p-6 sm:p-8">
+		<!-- "post" keeps the name and email out of the address bar if the script fails to load. -->
+		<form method="post" novalidate>
+			<h3 class="text-xl font-semibold">Start translating</h3>
+			{
+				fields.map(({ name, type, label, autocomplete, icon }) => (
+					<div class="mt-5">
+						<label for={`signup-${name}`} class="mb-1.5 block font-medium">
+							{label}
+						</label>
+						<div class="input input-lg w-full has-aria-invalid:input-error">
+							<Icon name={icon} class="size-5 shrink-0" aria-hidden="true" />
+							<input
+								id={`signup-${name}`}
+								name={name}
+								type={type}
+								autocomplete={autocomplete}
+								required
+								aria-describedby={`signup-${name}-error`}
+							/>
+						</div>
+						<p id={`signup-${name}-error`} class="mt-1.5 text-sm text-error" hidden />
+					</div>
+				))
+			}
+			<button type="submit" class="btn btn-primary btn-lg mt-7 w-full">
+				Translate my store
+				<Icon name="material-symbols:translate" class="size-5" aria-hidden="true" />
+			</button>
+			<p class="mt-4 text-sm">Versalo is a demo. Your details stay in your browser.</p>
+		</form>
+
+		<div class="outline-none" role="status" tabindex="-1" data-success hidden>
+			<Icon
+				name="material-symbols:check-circle-outline-rounded"
+				class="size-12 text-success"
+				aria-hidden="true"
+			/>
+			<p class="mt-3 text-xl font-semibold">You're signed up, <span data-name></span>.</p>
+			<p class="mt-2 text-base">Your Starter plan is ready. This is a demo, so no email will follow.</p>
+		</div>
+	</div>
+</div>
+
+<script>
+	import { setUpSignupForm } from '../scripts/signup-form';
+
+	const root = document.querySelector<HTMLElement>('[data-signup]');
+	if (root) setUpSignupForm(root);
+</script>

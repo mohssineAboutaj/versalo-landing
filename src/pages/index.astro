@@ -1,8 +1,10 @@
 ---
 import Benefits from '../components/Benefits.astro';
+import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import Pricing from '../components/Pricing.astro';
+import SignupForm from '../components/SignupForm.astro';
 import Layout from '../layouts/Layout.astro';
 ---
 
@@ -11,6 +13,9 @@ import Layout from '../layouts/Layout.astro';
 	<main>
 		<Hero />
 		<Benefits />
-		<Pricing />
+		<Pricing>
+			<SignupForm />
+		</Pricing>
 	</main>
+	<Footer />
 </Layout>

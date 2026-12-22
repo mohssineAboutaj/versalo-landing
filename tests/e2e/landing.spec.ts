@@ -14,6 +14,19 @@ test('shows the exact headline once', async ({ page }) => {
 	await expect(page.locator('h1')).toHaveText(['Sell in 30 languages by Friday']);
 });
 
+test('has search and sharing tags that point to the live address', async ({ page, request }) => {
+	const site = 'https://versalo-landing.netlify.app';
+	const og = (name: string) => page.locator(`meta[property="og:${name}"]`);
+
+	await expect(page).toHaveTitle(/Versalo/);
+	await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /30 languages/);
+	await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${site}/`);
+	await expect(og('title')).toHaveAttribute('content', await page.title());
+	await expect(og('description')).toHaveAttribute('content', /30 languages/);
+	await expect(og('image')).toHaveAttribute('content', `${site}/og-image.png`);
+	expect((await request.get('/og-image.png')).ok()).toBe(true);
+});
+
 test('has no sideways scrolling', async ({ page }) => {
 	const { content, screen } = await page.evaluate(() => ({
 		content: document.documentElement.scrollWidth,

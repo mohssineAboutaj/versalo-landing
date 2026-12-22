@@ -50,8 +50,13 @@ export function setUpSignupForm(root: HTMLElement) {
 		});
 	});
 
-	// Links to the form also place the cursor in its first field.
+	// Links to the form also place the cursor in its first field. The browser's own
+	// jump to "#signup" would clear that focus, so the script scrolls instead.
 	document.querySelectorAll(`a[href="#${root.id}"]`).forEach((link) => {
-		link.addEventListener('click', () => input('name').focus({ preventScroll: true }));
+		link.addEventListener('click', (event) => {
+			event.preventDefault();
+			root.scrollIntoView();
+			(form.hidden ? success : input('name')).focus({ preventScroll: true });
+		});
 	});
 }

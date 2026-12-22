@@ -49,7 +49,7 @@ import { productTranslations } from '../data/product-translations';
 						<button
 							type="button"
 							class="btn btn-sm uppercase not-aria-pressed:border-base-300 not-aria-pressed:bg-base-100 aria-pressed:btn-accent"
-							aria-label={language}
+							aria-label={`${code} ${language}`}
 							aria-pressed={index === 0 ? 'true' : 'false'}
 							data-language={code}
 						>

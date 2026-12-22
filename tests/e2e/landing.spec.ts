@@ -15,7 +15,7 @@ test('shows the exact headline once', async ({ page }) => {
 });
 
 test('has search and sharing tags that point to the live address', async ({ page, request }) => {
-	const site = 'https://versalo-landing.netlify.app';
+	const site = 'https://versalo-app.netlify.app';
 	const og = (name: string) => page.locator(`meta[property="og:${name}"]`);
 
 	await expect(page).toHaveTitle(/Versalo/);

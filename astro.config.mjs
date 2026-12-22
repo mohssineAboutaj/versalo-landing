@@ -5,7 +5,7 @@ import { defineConfig } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://versalo-landing.netlify.app',
+	site: 'https://versalo-app.netlify.app',
 	integrations: [icon()],
 	vite: {
 		plugins: [tailwindcss()],

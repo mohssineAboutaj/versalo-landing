@@ -1,0 +1,42 @@
+---
+import { Icon } from 'astro-icon/components';
+
+const benefits = [
+	{
+		icon: 'material-symbols:bolt-outline-rounded',
+		title: 'Ready before your coffee',
+		text: 'Connect your store, pick your languages and press translate. You need no code and no developer.',
+	},
+	{
+		icon: 'material-symbols:storefront-outline-rounded',
+		title: 'Your whole store, translated',
+		text: 'Products, collections, menus and checkout texts are all translated, so nobody meets a surprise language on the way to paying.',
+	},
+	{
+		icon: 'material-symbols:travel-explore-rounded',
+		title: 'Found in their words',
+		text: 'Page titles and descriptions are translated too, so shoppers can find your products by searching in their own language.',
+	},
+];
+---
+
+<section class="bg-base-200" aria-labelledby="benefits-title">
+	<div class="mx-auto max-w-6xl px-4 py-16 lg:py-24">
+		<h2 id="benefits-title" class="max-w-2xl text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+			One store, every shopper's language
+		</h2>
+		<ul class="mt-10 grid gap-6 md:grid-cols-3">
+			{
+				benefits.map(({ icon, title, text }) => (
+					<li class="card border border-base-300 bg-base-100">
+						<div class="card-body">
+							<Icon name={icon} class="size-9 text-primary" aria-hidden="true" />
+							<h3 class="mt-2 text-xl font-semibold text-balance">{title}</h3>
+							<p class="text-base">{text}</p>
+						</div>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>

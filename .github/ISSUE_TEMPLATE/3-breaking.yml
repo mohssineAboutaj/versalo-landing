@@ -1,0 +1,23 @@
+name: Breaking change
+description: Change that is not backward compatible (major version bump)
+title: "feat!: "
+labels: ["breaking"]
+body:
+  - type: textarea
+    id: change
+    attributes:
+      label: What changes
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why
+    validations:
+      required: true
+  - type: textarea
+    id: migration
+    attributes:
+      label: Migration steps
+    validations:
+      required: true

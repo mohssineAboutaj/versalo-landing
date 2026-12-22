@@ -1,0 +1,9 @@
+
+# <type>: <summary>
+#
+# Types: feat (minor), fix (patch), feat! (major), docs, chore
+#
+# If this commit completes an issue, add this as the last line:
+#   close #N
+# Leave it out for quick fixes that have no issue.
+# GitHub closes the issue when the commit reaches master.

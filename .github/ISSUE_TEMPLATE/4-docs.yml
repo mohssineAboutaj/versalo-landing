@@ -1,0 +1,16 @@
+name: Documentation
+description: Documentation only (no version bump)
+title: "docs: "
+labels: ["documentation"]
+body:
+  - type: textarea
+    id: change
+    attributes:
+      label: What to change
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Page or file
+      placeholder: README.md
